@@ -1,6 +1,6 @@
 {
     "name": "@ostro/logger",
-    "version": "2.0.0-alpha.5",
+    "version": "2.0.0",
     "description": "Logger module for OstroJS",
     "main": "LogManager.js",
     "types": ".typed/LogManager.d.ts",
@@ -22,8 +22,8 @@
         "lint:check": "tsc --noEmit"
     },
     "dependencies": {
-        "@ostro/contracts": "^2.0.0-alpha.6",
-        "@ostro/support": "^2.0.0-alpha.4",
+        "@ostro/contracts": "^2.0.0",
+        "@ostro/support": "^2.0.0",
         "winston": "^3.19.0",
         "winston-daily-rotate-file": "^5.0.0"
     },
@@ -50,7 +50,7 @@
     },
     "homepage": "https://github.com/ostrojs/logger#readme",
     "devDependencies": {
-        "@ostro/builder": "^2.0.0-alpha.5",
+        "@ostro/builder": "^2.0.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.0.0",
         "jest": "^30.5.2",
