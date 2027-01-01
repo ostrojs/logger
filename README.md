@@ -35,3 +35,24 @@
 
 [license-image]: https://img.shields.io/github/license/ostrojs/logger
 [license-url]: LICENSE.md "license"
+
+## Channels and drivers
+
+`LogManager` resolves the configured default channel with `channel()` or `driver()`. A channel can be a single file, console, daily rotating file, syslog, or a custom driver.
+
+```ts
+const logger = app.make('logger').channel('application');
+logger.info('User signed in', { userId: user.id });
+logger.warning('Rate limit approaching', { key: rateLimitKey });
+logger.error(new Error('Payment failed'), { orderId });
+```
+
+Use `stack()` to send the same record to several configured channels.
+
+```ts
+const audit = app.make('logger').stack(['application', 'daily']);
+audit.notice('Report exported', { reportId });
+```
+
+The formatter adds a timestamp and level. Error values use their stack, and object messages are JSON formatted. The `daily` channel uses `winston-daily-rotate-file`, so configure retention in the channel options.
+
