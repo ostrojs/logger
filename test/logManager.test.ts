@@ -207,6 +207,34 @@ describe('LogManager', () => {
         expect(adhocStack).toBeInstanceOf(Logger);
     });
 
+    test('stack with no channels creates a logger that does not throw', () => {
+        const container = createMockContainer({ logging: { channels: {} } });
+        const manager = new LogManager(container);
+        const logger = manager.stack([]);
+        expect(logger).toBeInstanceOf(Logger);
+        expect(() => logger.info('nobody is listening')).not.toThrow();
+    });
+
+    test('stack referencing an undefined channel throws', () => {
+        const container = createMockContainer({ logging: { channels: { c1: { driver: 'console' } } } });
+        const manager = new LogManager(container);
+        expect(() => manager.stack(['c1', 'missing_channel'])).toThrow(InvalidArgumentException);
+    });
+
+    test('single and daily drivers fall back when path is empty', () => {
+        const container = createMockContainer({
+            logging: {
+                channels: {
+                    single_empty: { driver: 'single', path: '' },
+                    daily_empty: { driver: 'daily', path: '', level: 'error', date_pattern: 'YYYY-MM-DD-HH' }
+                }
+            }
+        });
+        const manager = new LogManager(container);
+        expect(manager.driver('single_empty')).toBeInstanceOf(Logger);
+        expect(manager.driver('daily_empty')).toBeInstanceOf(Logger);
+    });
+
     test('creates syslog driver with stdout and stderr streams', () => {
         const container = createMockContainer({
             logging: {
